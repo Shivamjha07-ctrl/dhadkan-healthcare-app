@@ -1,0 +1,19 @@
+name: dhadkan_healthcare
+description: Remote patient vitals monitoring, ECG upload, transcription, and real-time critical alerts.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.2.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.1
+  fl_chart: ^0.68.0
+  socket_io_client: ^2.0.3+1
+  file_picker: ^8.0.3
+  speech_to_text: ^6.6.1
+
+flutter:
+  uses-material-design: true

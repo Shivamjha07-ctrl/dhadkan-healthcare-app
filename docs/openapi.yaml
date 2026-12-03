@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info:
+  title: Dhadkan Healthcare API
+  version: 1.0.0
+  description: REST + Socket.IO backend for remote patient vitals, ECG uploads, medications, and consultation transcription.
+paths:
+  /health:
+    get:
+      summary: Service health probe
+      responses:
+        "200":
+          description: Healthy service status
+  /api/vitals:
+    post:
+      summary: Ingest patient vital signs and evaluate critical alert thresholds
+      responses:
+        "201":
+          description: Vital reading stored and evaluated
+  /api/vitals/{patientId}:
+    get:
+      summary: Fetch latest 100 vital sign readings for a patient
+      parameters:
+        - name: patientId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Array of vital readings
+  /api/ecg:
+    post:
+      summary: Upload patient ECG waveform/PDF file
+      responses:
+        "201":
+          description: ECG metadata persisted and broadcast to care team
+  /api/medications:
+    post:
+      summary: Prescribe or update active patient medication
+      responses:
+        "201":
+          description: Medication created

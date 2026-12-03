@@ -1,0 +1,19 @@
+name: Dhadkan Backend CI
+
+on: [push, pull_request]
+
+jobs:
+  backend-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Syntax & Alert Engine Verification
+        working-directory: backend
+        run: |
+          node --check server.js
+          node --check middleware/auth.js
+          node --check services/alertEngine.js
+          node tests/alertEngine.test.js
